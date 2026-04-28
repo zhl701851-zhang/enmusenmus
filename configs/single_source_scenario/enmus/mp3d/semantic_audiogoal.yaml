@@ -1,0 +1,72 @@
+ENVIRONMENT:
+  MAX_EPISODE_STEPS: 500
+SIMULATOR:
+  HABITAT_SIM_V0:
+    GPU_DEVICE_ID: 0
+  RGB_SENSOR:
+    WIDTH: 128
+    HEIGHT: 128
+
+  DEPTH_SENSOR:
+    WIDTH: 128
+    HEIGHT: 128
+#  POSE_SENSOR:
+#    TYPE: "PoseSensor"  # 传感器类型（固定）
+#    UUID: "pose"
+
+  TYPE: "SoundEventNavSim"
+  ACTION_SPACE_CONFIG: "v0"
+  SCENE_DATASET: "mp3d"
+  USE_RENDERED_OBSERVATIONS: True
+  GRID_SIZE: 1.0
+  AUDIO:
+    TYPE: "diff_gd"
+    EVERLASTING: False
+    RIR_SAMPLING_RATE: 16000
+    SOURCE_SOUND_DIR: "data/sounds/sound_event_splits/sound_event"
+    DISTRACTOR_SOUND_DIR: "data/sounds/sound_event_splits/sound_event"
+    NOISE_SOUND_DIR: "data/sounds/sound_event_splits/noise"
+    HAS_DISTRACTOR_SOUND: False
+    HAS_NOISE: False
+
+TASK:
+  TYPE: SoundEventNav
+  SUCCESS_DISTANCE: 1.0
+
+  SENSORS: ['SPECTROGRAM_SENSOR', 'CATEGORY', 'POSE_SENSOR', 'POSE_SENSOR_GD']
+  GOAL_SENSOR_UUID: spectrogram
+
+  MEASUREMENTS: ['DISTANCE_TO_GOAL', 'NORMALIZED_DISTANCE_TO_GOAL', 'SUCCESS', 'SPL', 'SOFT_SPL', 'NUM_ACTION', 'SUCCESS_WEIGHTED_BY_NUM_ACTION', 'SUCCESS_WHEN_SILENT']
+  SUCCESS:
+    SUCCESS_DISTANCE: 1.0
+  TOP_DOWN_MAP:
+    MAP_RESOLUTION: 500
+    DRAW_BORDER: True
+    DRAW_SHORTEST_PATH: True
+  DISTANCE_TO_GOAL:
+    DISTANCE_TO: VIEW_POINTS
+
+DATASET:
+  TYPE: "SoundEventNav"
+  SPLIT: "train"
+  CONTENT_SCENES: ["*"]
+#  CONTENT_SCENES: [
+#    '17DRP5sb8fy', '1LXtFkjw3qL', '1pXnuDYAj8r', '29hnd4uzFmX', '2azQ1b91cZZ',
+#    '2n8kARJN3HM', '5LpN3gDmAk7', '5q7pvUzZiYa', '759xd9YjKW5', '7y3sRwLe3Va',
+#    '8194nk5LbLH', '82sE5b5pLXE', 'ARNzJeq3xxb', 'B6ByNegPMKs', 'D7G3Y4RVNrH',
+#    'D7N2EKCX4Sj', 'E9uDoFAP3SH', 'EDJbREhghzL', 'EU6Fwq7SyZv', 'GdvgFV5R1Z5',
+#    'JF19kD82Mey', 'JeFG25nYj2p', 'JmbYfDe2QKZ', 'PX4nDJXEHrG', 'Pm6F8kyY3z2',
+#    'SN83YJsR3w2', 'TbHJrupSAjP', 'ULsKaCPVFJR', 'UwV83HsGsw3', 'Uxmj2M2itWa',
+#    'VFuaQ6m2Qom', 'Vt2qJdWjCF2', 'Vvot9Ly1tCj', 'VzqfbhrpDEA', 'WYY7iVyf5p8',
+#    'X7HyMhZNoso', 'XcA2TqTSSAj', 'YFuZgdQ5vWj', 'YmJkqBEsHnH', 'Z6MFQCViBuw',
+#    'ZMojNkEp431', 'aayBHfsNo7d', 'cV4RVeZvu5T', 'fzynW3qQPVF', 'gxdoqLR6rwA',
+#    'i5noydFURQK', 'jtcxE69GiFV', 'mJXqzFtmKg4', 'oLBMNvg9in8', 'p5wJjkQkbXX',
+#    'pLe4wQe7qrG', 'pRbA3pwrgk9', 'pa4otMbVnkk', 'r1Q1Z4BcV1o', 'rqfALeAoiTq',
+#    's8pcmisQ38h', 'sKLMLpTHeUy', 'sT4fr6TAbpF', 'uNb9QFRL6hY', 'ur6pFq6Qu1A',
+#    'wc2JMjhGNzB', 'x8F5xyUWy9e', 'yqstnuAEVhm', 'zsNo4HB9uLZ'
+#  ]
+  VERSION: 'v1'
+  SCENES_DIR: "data/scene_datasets/mp3d"
+#  DATA_PATH: "/media/zhang/b39dcdeb-616d-4cbd-a043-009819e48c05/enmus/data/datasets/single_source/mp3d/v1/train/content/{scene}.json.gz"
+#  DATA_PATH: "data/datasets/single_source/mp3d/{version}/{split}/train"
+  DATA_PATH: "data/datasets/single_source/mp3d/{version}/{split}/{split}.json.gz"
